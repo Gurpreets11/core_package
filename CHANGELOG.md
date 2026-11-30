@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.2
+
+### Added
+- `TokenRefreshInterceptorTest`: refreshes the access token on `401` (one shared refresh for concurrent requests) and retries the request once; calls `onSessionExpired` if refreshing fails.
+
 ## 0.9.0
 
 ### Changed

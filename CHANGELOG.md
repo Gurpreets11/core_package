@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.0
+
+### Changed
+- `ExceptionMapper` now uses the error message from the server's JSON body (`message`, `error`, `detail` or
+  `error.message`) for HTTP error responses, so apps can show "Email already registered." instead of a generic
+  status text. Failure types are unchanged, and responses without a message behave as before.
+
+### Fixed
+- `ExceptionMapper` threw `UnimplementedError` for `DioExceptionType.transformTimeout`; it now returns a `TimeoutFailure`.
+
 ## 0.9.2
 
 ### Added

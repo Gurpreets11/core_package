@@ -49,19 +49,40 @@ abstract final class ExceptionMapper {
         return const NetworkFailure();
       case DioExceptionType.badResponse:
         final statusCode = error.response?.statusCode;
+        final serverMessage = _serverMessage(error.response?.data);
         if (statusCode == 401) {
-          return const UnauthorizedFailure();
+          return serverMessage != null
+              ? UnauthorizedFailure(serverMessage)
+              : const UnauthorizedFailure();
         }
         return ServerFailure(
-          error.response?.statusMessage ?? 'Server error ($statusCode).',
+          serverMessage ??
+              error.response?.statusMessage ??
+              'Server error ($statusCode).',
         );
       case DioExceptionType.cancel:
       case DioExceptionType.badCertificate:
       case DioExceptionType.unknown:
         return UnknownFailure(error.message ?? 'Something went wrong.');
       case DioExceptionType.transformTimeout:
-        // TODO: Handle this case.
-        throw UnimplementedError(error.message ?? 'Unimplemented error.');
+        return const TimeoutFailure();
     }
+  }
+
+  /// Extracts a human-readable message from a typical JSON error body:
+  /// `{"message": "..."}`, `{"error": "..."}`, `{"detail": "..."}` or
+  /// `{"error": {"message": "..."}}`. Returns `null` when there is none.
+  static String? _serverMessage(dynamic data) {
+    if (data is! Map) return null;
+    for (final key in const ['message', 'error', 'detail']) {
+      final value = data[key];
+      if (value is String && value.trim().isNotEmpty) return value.trim();
+    }
+    final nested = data['error'];
+    if (nested is Map) {
+      final value = nested['message'];
+      if (value is String && value.trim().isNotEmpty) return value.trim();
+    }
+    return null;
   }
 }

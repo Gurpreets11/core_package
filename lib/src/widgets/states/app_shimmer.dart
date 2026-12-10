@@ -67,7 +67,7 @@ class _AppShimmerState extends State<AppShimmer>
       animation: _controller,
       builder: (context, child) {
         return ShaderMask(
-          blendMode: BlendMode.srcATop,
+          blendMode: BlendMode.srcIn,
           shaderCallback: (bounds) {
             final slide = _controller.value;
             return LinearGradient(

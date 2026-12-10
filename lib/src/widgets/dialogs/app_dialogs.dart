@@ -178,8 +178,8 @@ abstract final class AppDialogs {
         padding: EdgeInsets.only(
           left: config.spacing.md,
           right: config.spacing.md,
-          bottom: MediaQuery.viewInsetsOf(sheetContext).bottom +
-              config.spacing.md,
+          bottom:
+              MediaQuery.viewInsetsOf(sheetContext).bottom + config.spacing.md,
         ),
         child: SingleChildScrollView(
           child: Column(
@@ -187,7 +187,8 @@ abstract final class AppDialogs {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (title != null) ...[
-                Text(title, style: Theme.of(sheetContext).textTheme.titleMedium),
+                Text(title,
+                    style: Theme.of(sheetContext).textTheme.titleMedium),
                 SizedBox(height: config.spacing.md),
               ],
               Builder(builder: builder),
@@ -290,7 +291,6 @@ class _AppFormDialogState<T> extends State<_AppFormDialog<T>> {
     );
   }
 }
-
 
 /// A convenience wrapper for showing an [AppButton]-driven confirm
 /// bottom sheet when you need more than the two-button [AppDialogs]

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../theme/app_theme_scope.dart';
+
 /// A single item in an [AppCommonBar]'s overflow (3-dot) menu.
 class AppOverflowMenuItem {
   /// Creates an [AppOverflowMenuItem].
@@ -76,6 +78,7 @@ class AppCommonBar extends StatelessWidget implements PreferredSizeWidget {
     this.backgroundColor,
     this.foregroundColor,
     this.elevation,
+    this.shape,
     super.key,
   });
 
@@ -122,22 +125,33 @@ class AppCommonBar extends StatelessWidget implements PreferredSizeWidget {
   /// Overrides the app bar elevation.
   final double? elevation;
 
+  /// The bar's shape (e.g. rounded bottom corners). Falls back to
+  /// `AppBarTheme.shape`. The gradient is clipped to it.
+  final ShapeBorder? shape;
+
   @override
   Widget build(BuildContext context) {
     final items = overflowMenuItems;
+    final effectiveGradient =
+        gradient ?? AppThemeScope.of(context).appBarGradient;
+    final effectiveShape = shape ?? AppBarTheme.of(context).shape;
 
     return AppBar(
+      shape: effectiveShape,
+      clipBehavior: effectiveShape != null ? Clip.antiAlias : null,
       title: titleWidget ?? Text(title),
       leading: leading,
       centerTitle: centerTitle,
       elevation: elevation,
       foregroundColor: foregroundColor,
-      backgroundColor: gradient != null && flexibleSpace == null
+      backgroundColor: effectiveGradient != null && flexibleSpace == null
           ? Colors.transparent
           : backgroundColor,
       flexibleSpace: flexibleSpace ??
-          (gradient != null
-              ? DecoratedBox(decoration: BoxDecoration(gradient: gradient))
+          (effectiveGradient != null
+              ? DecoratedBox(
+                  decoration: BoxDecoration(gradient: effectiveGradient),
+                )
               : null),
       actions: [
         ...?actions,
@@ -182,6 +196,9 @@ class AppSliverBar extends StatelessWidget {
     this.gradient,
     this.pinned = true,
     this.floating = false,
+    this.snap = false,
+    this.stretch = false,
+    this.shape,
     this.centerTitle,
     this.backgroundColor,
     this.foregroundColor,
@@ -222,6 +239,15 @@ class AppSliverBar extends StatelessWidget {
   /// Whether the bar reappears as soon as the user scrolls up.
   final bool floating;
 
+  /// Whether a floating bar snaps fully into view.
+  final bool snap;
+
+  /// Whether the bar stretches on overscroll.
+  final bool stretch;
+
+  /// The bar's shape. Falls back to `AppBarTheme.shape`.
+  final ShapeBorder? shape;
+
   /// Whether to center the title.
   final bool? centerTitle;
 
@@ -237,9 +263,16 @@ class AppSliverBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = overflowMenuItems;
-    final hasFlexible = gradient != null || background != null;
+    final effectiveGradient =
+        gradient ?? AppThemeScope.of(context).appBarGradient;
+    final effectiveShape = shape ?? AppBarTheme.of(context).shape;
+    final hasFlexible = effectiveGradient != null || background != null;
 
     return SliverAppBar(
+      snap: snap,
+      stretch: stretch,
+      shape: effectiveShape,
+      clipBehavior: effectiveShape != null ? Clip.antiAlias : null,
       title: titleWidget ?? Text(title),
       leading: leading,
       automaticallyImplyLeading: showBackButton,
@@ -248,7 +281,8 @@ class AppSliverBar extends StatelessWidget {
       floating: floating,
       expandedHeight: expandedHeight,
       foregroundColor: foregroundColor,
-      backgroundColor: gradient != null ? Colors.transparent : backgroundColor,
+      backgroundColor:
+          effectiveGradient != null ? Colors.transparent : backgroundColor,
       bottom: bottom,
       actions: [
         ...?actions,
@@ -258,8 +292,10 @@ class AppSliverBar extends StatelessWidget {
           ? Stack(
               fit: StackFit.expand,
               children: [
-                if (gradient != null)
-                  DecoratedBox(decoration: BoxDecoration(gradient: gradient)),
+                if (effectiveGradient != null)
+                  DecoratedBox(
+                    decoration: BoxDecoration(gradient: effectiveGradient),
+                  ),
                 if (background != null)
                   FlexibleSpaceBar(background: background),
               ],

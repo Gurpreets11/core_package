@@ -39,6 +39,7 @@ class AppThemeConfig {
     this.darkSurface = const Color(0xFF1E1E1E),
     this.onDarkBackground = Colors.white,
     this.onDarkSurface = Colors.white,
+    this.appBarGradient,
     this.fontFamily,
     this.textTheme,
     this.spacingUnit = 8.0,
@@ -110,6 +111,10 @@ class AppThemeConfig {
 
   /// Color used for content on top of [darkSurface].
   final Color onDarkSurface;
+
+  /// Optional default gradient for [AppCommonBar] and [AppSliverBar].
+  /// `null` keeps the solid [primary] app bar.
+  final Gradient? appBarGradient;
 
   /// Optional custom font family; falls back to the platform default.
   final String? fontFamily;
@@ -269,6 +274,7 @@ class AppThemeConfig {
     Color? darkSurface,
     Color? onDarkBackground,
     Color? onDarkSurface,
+    Gradient? appBarGradient,
     String? fontFamily,
     TextTheme? textTheme,
     double? spacingUnit,
@@ -295,6 +301,7 @@ class AppThemeConfig {
       darkSurface: darkSurface ?? this.darkSurface,
       onDarkBackground: onDarkBackground ?? this.onDarkBackground,
       onDarkSurface: onDarkSurface ?? this.onDarkSurface,
+      appBarGradient: appBarGradient ?? this.appBarGradient,
       fontFamily: fontFamily ?? this.fontFamily,
       textTheme: textTheme ?? this.textTheme,
       spacingUnit: spacingUnit ?? this.spacingUnit,

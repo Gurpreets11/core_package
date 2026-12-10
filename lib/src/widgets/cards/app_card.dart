@@ -186,9 +186,8 @@ class AppBadge extends StatelessWidget {
       child: Text(
         count > 99 ? '99+' : '$count',
         style: TextStyle(
-          color: tone == AppStatusTone.danger
-              ? config.onError
-              : config.onPrimary,
+          color:
+              tone == AppStatusTone.danger ? config.onError : config.onPrimary,
           fontSize: 11,
         ),
       ),

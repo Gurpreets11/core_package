@@ -15,7 +15,8 @@ abstract final class AppSnackbar {
     SnackBarAction? action,
     Duration? duration,
   }) {
-    _show(context, message, tone: AppStatusTone.success, action: action, duration: duration);
+    _show(context, message,
+        tone: AppStatusTone.success, action: action, duration: duration);
   }
 
   /// Shows an error-toned snackbar.
@@ -25,7 +26,8 @@ abstract final class AppSnackbar {
     SnackBarAction? action,
     Duration? duration,
   }) {
-    _show(context, message, tone: AppStatusTone.danger, action: action, duration: duration);
+    _show(context, message,
+        tone: AppStatusTone.danger, action: action, duration: duration);
   }
 
   /// Shows a warning-toned snackbar.
@@ -35,7 +37,8 @@ abstract final class AppSnackbar {
     SnackBarAction? action,
     Duration? duration,
   }) {
-    _show(context, message, tone: AppStatusTone.warning, action: action, duration: duration);
+    _show(context, message,
+        tone: AppStatusTone.warning, action: action, duration: duration);
   }
 
   /// Shows a neutral-toned snackbar.
@@ -45,7 +48,8 @@ abstract final class AppSnackbar {
     SnackBarAction? action,
     Duration? duration,
   }) {
-    _show(context, message, tone: AppStatusTone.neutral, action: action, duration: duration);
+    _show(context, message,
+        tone: AppStatusTone.neutral, action: action, duration: duration);
   }
 
   static void _show(

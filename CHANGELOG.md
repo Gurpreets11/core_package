@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.11.1
+
+### Added
+- `AppThemeConfig.appBarGradient`: default gradient for `AppCommonBar` and `AppSliverBar`.
+- `AppCommonBar.shape` and `AppSliverBar.shape` (fall back to `AppBarTheme.shape`); the gradient is clipped to the shape.
+- `AppSliverBar.snap` and `AppSliverBar.stretch`.
+
+### Fixed
+- `AppShimmer` used `BlendMode.srcATop`, so placeholders rendered almost solid white (very visible in dark mode). It now uses `srcIn`.
+
+
 ## 0.11.0
 
 ### Added

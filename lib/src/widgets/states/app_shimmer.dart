@@ -224,7 +224,8 @@ class AppSkeletonList extends StatelessWidget {
     final builder = itemBuilder;
 
     return ListView.separated(
-      padding: padding ?? (builder != null ? EdgeInsets.all(config.spacing.md) : null),
+      padding: padding ??
+          (builder != null ? EdgeInsets.all(config.spacing.md) : null),
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: itemCount,

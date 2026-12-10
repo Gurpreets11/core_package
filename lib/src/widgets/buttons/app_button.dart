@@ -65,6 +65,7 @@ class AppButton extends StatelessWidget {
     this.variant = AppButtonVariant.primary,
     this.isLoading = false,
     this.icon,
+    this.leading,
     this.expand = true,
     this.backgroundColor,
     this.foregroundColor,
@@ -89,6 +90,10 @@ class AppButton extends StatelessWidget {
 
   /// An optional leading icon, hidden while [isLoading].
   final IconData? icon;
+
+  /// An optional leading widget (avatar, badge, custom spinner…).
+  /// Takes precedence over [icon]. Hidden while [isLoading].
+  final Widget? leading;
 
   /// Whether the button should fill the available width. Defaults to
   /// `true`, matching common form/CTA layouts.
@@ -119,7 +124,10 @@ class AppButton extends StatelessWidget {
         : Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) ...[
+              if (leading != null) ...[
+                leading!,
+                SizedBox(width: config.spacing.xs),
+              ] else if (icon != null) ...[
                 Icon(icon, size: 18),
                 SizedBox(width: config.spacing.xs),
               ],

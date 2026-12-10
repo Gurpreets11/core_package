@@ -98,7 +98,11 @@ class AppChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final config = AppThemeScope.of(context);
-    final (background, foreground) = _colorsFor(tone, config);
+    final (background, foreground) = _colorsFor(
+      tone,
+      config,
+      isDark: Theme.of(context).brightness == Brightness.dark,
+    );
 
     final chip = Container(
       padding: EdgeInsets.symmetric(
@@ -118,24 +122,23 @@ class AppChip extends StatelessWidget {
     return onTap != null ? GestureDetector(onTap: onTap, child: chip) : chip;
   }
 
-  static (Color, Color) _colorsFor(AppStatusTone tone, AppThemeConfig config) {
+  static (Color, Color) _colorsFor(
+    AppStatusTone tone,
+    AppThemeConfig config, {
+    required bool isDark,
+  }) {
+    (Color, Color) tinted(Color c) => (
+          c.withValues(alpha: isDark ? 0.22 : 0.12),
+          isDark ? Color.lerp(c, Colors.white, 0.45)! : c,
+        );
     return switch (tone) {
       AppStatusTone.neutral => (
           config.onSurface.withValues(alpha: 0.08),
           config.onSurface,
         ),
-      AppStatusTone.success => (
-          const Color(0xFFE6F4EA),
-          const Color(0xFF1E7E34),
-        ),
-      AppStatusTone.warning => (
-          const Color(0xFFFFF4E5),
-          const Color(0xFF9A6700),
-        ),
-      AppStatusTone.danger => (
-          config.error.withValues(alpha: 0.1),
-          config.error
-        ),
+      AppStatusTone.success => tinted(config.success),
+      AppStatusTone.warning => tinted(config.warning),
+      AppStatusTone.danger => tinted(config.error),
     };
   }
 }
@@ -182,7 +185,12 @@ class AppBadge extends StatelessWidget {
       alignment: Alignment.center,
       child: Text(
         count > 99 ? '99+' : '$count',
-        style: const TextStyle(color: Colors.white, fontSize: 11),
+        style: TextStyle(
+          color: tone == AppStatusTone.danger
+              ? config.onError
+              : config.onPrimary,
+          fontSize: 11,
+        ),
       ),
     );
   }

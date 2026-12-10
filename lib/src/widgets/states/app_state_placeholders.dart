@@ -21,6 +21,7 @@ class AppEmptyState extends StatelessWidget {
     required this.title,
     this.message,
     this.icon = Icons.inbox_outlined,
+    this.illustration,
     this.actionLabel,
     this.onAction,
     super.key,
@@ -34,6 +35,9 @@ class AppEmptyState extends StatelessWidget {
 
   /// The icon shown above the title.
   final IconData icon;
+
+  /// A custom widget (image, SVG, Lottie…) shown instead of [icon].
+  final Widget? illustration;
 
   /// If provided (with [onAction]), shows a button below the message.
   final String? actionLabel;
@@ -51,8 +55,9 @@ class AppEmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon,
-                size: 48, color: config.onSurface.withValues(alpha: 0.4)),
+            illustration ??
+                Icon(icon,
+                    size: 48, color: config.onSurface.withValues(alpha: 0.4)),
             SizedBox(height: config.spacing.md),
             Text(
               title,

@@ -68,6 +68,14 @@ class AppCommonBar extends StatelessWidget implements PreferredSizeWidget {
     this.showBackButton = true,
     this.bottom,
     this.overflowMenuItems,
+    this.titleWidget,
+    this.leading,
+    this.centerTitle,
+    this.gradient,
+    this.flexibleSpace,
+    this.backgroundColor,
+    this.foregroundColor,
+    this.elevation,
     super.key,
   });
 
@@ -89,12 +97,48 @@ class AppCommonBar extends StatelessWidget implements PreferredSizeWidget {
   /// last action, with these items in order.
   final List<AppOverflowMenuItem>? overflowMenuItems;
 
+  /// A custom title widget; overrides [title] when set.
+  final Widget? titleWidget;
+
+  /// A custom leading widget (replaces the default back/drawer button).
+  final Widget? leading;
+
+  /// Whether to center the title. `null` uses the platform default.
+  final bool? centerTitle;
+
+  /// A background gradient. Makes the bar background transparent and
+  /// paints the gradient behind it. Ignored if [flexibleSpace] is set.
+  final Gradient? gradient;
+
+  /// A custom widget stacked behind the toolbar (image, pattern…).
+  final Widget? flexibleSpace;
+
+  /// Overrides the theme's app bar background color.
+  final Color? backgroundColor;
+
+  /// Overrides the theme's app bar foreground (title/icon) color.
+  final Color? foregroundColor;
+
+  /// Overrides the app bar elevation.
+  final double? elevation;
+
   @override
   Widget build(BuildContext context) {
     final items = overflowMenuItems;
 
     return AppBar(
-      title: Text(title),
+      title: titleWidget ?? Text(title),
+      leading: leading,
+      centerTitle: centerTitle,
+      elevation: elevation,
+      foregroundColor: foregroundColor,
+      backgroundColor: gradient != null && flexibleSpace == null
+          ? Colors.transparent
+          : backgroundColor,
+      flexibleSpace: flexibleSpace ??
+          (gradient != null
+              ? DecoratedBox(decoration: BoxDecoration(gradient: gradient))
+              : null),
       actions: [
         ...?actions,
         if (items != null && items.isNotEmpty) _OverflowMenuButton(items),
@@ -108,6 +152,121 @@ class AppCommonBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => Size.fromHeight(
         kToolbarHeight + (bottom?.preferredSize.height ?? 0),
       );
+}
+
+/// A themed [SliverAppBar] for collapsing headers, with the same
+/// [gradient] / overflow-menu support as [AppCommonBar].
+///
+/// ```dart
+/// CustomScrollView(slivers: [
+///   AppSliverBar(
+///     title: 'Lead details',
+///     expandedHeight: 180,
+///     gradient: LinearGradient(colors: [primary, secondary]),
+///     background: LeadHeader(lead),
+///   ),
+///   ...
+/// ])
+/// ```
+class AppSliverBar extends StatelessWidget {
+  /// Creates an [AppSliverBar].
+  const AppSliverBar({
+    required this.title,
+    this.titleWidget,
+    this.actions,
+    this.overflowMenuItems,
+    this.leading,
+    this.showBackButton = true,
+    this.expandedHeight,
+    this.background,
+    this.gradient,
+    this.pinned = true,
+    this.floating = false,
+    this.centerTitle,
+    this.backgroundColor,
+    this.foregroundColor,
+    this.bottom,
+    super.key,
+  });
+
+  /// The bar title text.
+  final String title;
+
+  /// A custom title widget; overrides [title] when set.
+  final Widget? titleWidget;
+
+  /// Trailing action widgets.
+  final List<Widget>? actions;
+
+  /// Items for an overflow (3-dot) menu.
+  final List<AppOverflowMenuItem>? overflowMenuItems;
+
+  /// A custom leading widget.
+  final Widget? leading;
+
+  /// Whether to show the automatic back button.
+  final bool showBackButton;
+
+  /// Height when fully expanded.
+  final double? expandedHeight;
+
+  /// Content shown in the expanded area, above [gradient].
+  final Widget? background;
+
+  /// A background gradient painted behind [background].
+  final Gradient? gradient;
+
+  /// Whether the collapsed bar stays visible.
+  final bool pinned;
+
+  /// Whether the bar reappears as soon as the user scrolls up.
+  final bool floating;
+
+  /// Whether to center the title.
+  final bool? centerTitle;
+
+  /// Overrides the background color (ignored when [gradient] is set).
+  final Color? backgroundColor;
+
+  /// Overrides the foreground color.
+  final Color? foregroundColor;
+
+  /// An optional bottom widget (e.g. a TabBar).
+  final PreferredSizeWidget? bottom;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = overflowMenuItems;
+    final hasFlexible = gradient != null || background != null;
+
+    return SliverAppBar(
+      title: titleWidget ?? Text(title),
+      leading: leading,
+      automaticallyImplyLeading: showBackButton,
+      centerTitle: centerTitle,
+      pinned: pinned,
+      floating: floating,
+      expandedHeight: expandedHeight,
+      foregroundColor: foregroundColor,
+      backgroundColor: gradient != null ? Colors.transparent : backgroundColor,
+      bottom: bottom,
+      actions: [
+        ...?actions,
+        if (items != null && items.isNotEmpty) _OverflowMenuButton(items),
+      ],
+      flexibleSpace: hasFlexible
+          ? Stack(
+              fit: StackFit.expand,
+              children: [
+                if (gradient != null)
+                  DecoratedBox(decoration: BoxDecoration(gradient: gradient)),
+                if (background != null)
+                  FlexibleSpaceBar(background: background),
+              ],
+            )
+          : null,
+    );
+  }
 }
 
 class _OverflowMenuButton extends StatelessWidget {

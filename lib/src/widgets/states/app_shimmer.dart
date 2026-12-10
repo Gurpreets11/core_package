@@ -143,3 +143,94 @@ class AppShimmerListTile extends StatelessWidget {
     );
   }
 }
+
+/// A single shimmering placeholder block — the building piece for
+/// custom skeleton layouts.
+///
+/// ```dart
+/// const AppSkeletonBox(height: 120) // a card-sized skeleton
+/// const AppSkeletonBox(width: 40, height: 40, circle: true)
+/// ```
+class AppSkeletonBox extends StatelessWidget {
+  /// Creates an [AppSkeletonBox].
+  const AppSkeletonBox({
+    this.width = double.infinity,
+    this.height = 16,
+    this.circle = false,
+    this.borderRadius,
+    super.key,
+  });
+
+  /// Box width. Defaults to filling the available width.
+  final double width;
+
+  /// Box height.
+  final double height;
+
+  /// Whether to render as a circle (uses [height] as the diameter).
+  final bool circle;
+
+  /// Corner radius; defaults to the theme's shared radius.
+  final double? borderRadius;
+
+  @override
+  Widget build(BuildContext context) {
+    final config = AppThemeScope.of(context);
+
+    return AppShimmer(
+      child: Container(
+        width: circle ? height : width,
+        height: height,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          shape: circle ? BoxShape.circle : BoxShape.rectangle,
+          borderRadius: circle
+              ? null
+              : BorderRadius.circular(borderRadius ?? config.borderRadius),
+        ),
+      ),
+    );
+  }
+}
+
+/// A non-scrollable column of skeleton rows for a list's loading state.
+/// Defaults to [AppShimmerListTile]; pass [itemBuilder] for a custom
+/// row shape (e.g. `(_, __) => const AppSkeletonBox(height: 96)`).
+class AppSkeletonList extends StatelessWidget {
+  /// Creates an [AppSkeletonList].
+  const AppSkeletonList({
+    this.itemCount = 6,
+    this.itemBuilder,
+    this.spacing,
+    this.padding,
+    super.key,
+  });
+
+  /// Number of placeholder rows.
+  final int itemCount;
+
+  /// Builds a custom placeholder row.
+  final IndexedWidgetBuilder? itemBuilder;
+
+  /// Gap between rows when [itemBuilder] is used.
+  final double? spacing;
+
+  /// Outer padding.
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final config = AppThemeScope.of(context);
+    final builder = itemBuilder;
+
+    return ListView.separated(
+      padding: padding ?? (builder != null ? EdgeInsets.all(config.spacing.md) : null),
+      physics: const NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      itemCount: itemCount,
+      separatorBuilder: (_, __) =>
+          SizedBox(height: builder != null ? spacing ?? config.spacing.sm : 0),
+      itemBuilder: builder ?? (_, __) => const AppShimmerListTile(),
+    );
+  }
+}

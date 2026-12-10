@@ -9,34 +9,56 @@ import '../cards/app_card.dart';
 /// user continues.
 abstract final class AppSnackbar {
   /// Shows a success-toned snackbar.
-  static void showSuccess(BuildContext context, String message) {
-    _show(context, message, tone: AppStatusTone.success);
+  static void showSuccess(
+    BuildContext context,
+    String message, {
+    SnackBarAction? action,
+    Duration? duration,
+  }) {
+    _show(context, message, tone: AppStatusTone.success, action: action, duration: duration);
   }
 
   /// Shows an error-toned snackbar.
-  static void showError(BuildContext context, String message) {
-    _show(context, message, tone: AppStatusTone.danger);
+  static void showError(
+    BuildContext context,
+    String message, {
+    SnackBarAction? action,
+    Duration? duration,
+  }) {
+    _show(context, message, tone: AppStatusTone.danger, action: action, duration: duration);
   }
 
   /// Shows a warning-toned snackbar.
-  static void showWarning(BuildContext context, String message) {
-    _show(context, message, tone: AppStatusTone.warning);
+  static void showWarning(
+    BuildContext context,
+    String message, {
+    SnackBarAction? action,
+    Duration? duration,
+  }) {
+    _show(context, message, tone: AppStatusTone.warning, action: action, duration: duration);
   }
 
   /// Shows a neutral-toned snackbar.
-  static void show(BuildContext context, String message) {
-    _show(context, message, tone: AppStatusTone.neutral);
+  static void show(
+    BuildContext context,
+    String message, {
+    SnackBarAction? action,
+    Duration? duration,
+  }) {
+    _show(context, message, tone: AppStatusTone.neutral, action: action, duration: duration);
   }
 
   static void _show(
     BuildContext context,
     String message, {
     required AppStatusTone tone,
+    SnackBarAction? action,
+    Duration? duration,
   }) {
     final config = AppThemeScope.of(context);
     final (background, foreground) = switch (tone) {
-      AppStatusTone.success => (const Color(0xFF1E7E34), Colors.white),
-      AppStatusTone.warning => (const Color(0xFF9A6700), Colors.white),
+      AppStatusTone.success => (config.success, config.onSuccess),
+      AppStatusTone.warning => (config.warning, config.onWarning),
       AppStatusTone.danger => (config.error, config.onError),
       AppStatusTone.neutral => (config.surface, config.onSurface),
     };
@@ -47,6 +69,9 @@ abstract final class AppSnackbar {
         SnackBar(
           content: Text(message, style: TextStyle(color: foreground)),
           backgroundColor: background,
+          action: action,
+          duration: duration ?? const Duration(seconds: 4),
+          margin: EdgeInsets.all(config.spacing.md),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(config.borderRadius),

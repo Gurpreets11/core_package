@@ -24,6 +24,8 @@ class AppDropdownField<T> extends StatelessWidget {
     this.value,
     this.validator,
     this.enabled = true,
+    this.hintText,
+    this.prefixIcon,
     super.key,
   });
 
@@ -48,6 +50,12 @@ class AppDropdownField<T> extends StatelessWidget {
   /// Whether the field accepts input.
   final bool enabled;
 
+  /// Placeholder shown while nothing is selected.
+  final String? hintText;
+
+  /// An optional leading icon.
+  final IconData? prefixIcon;
+
   @override
   Widget build(BuildContext context) {
     final config = AppThemeScope.of(context);
@@ -56,8 +64,16 @@ class AppDropdownField<T> extends StatelessWidget {
       initialValue: value,
       onChanged: enabled ? onChanged : null,
       validator: validator,
+      isExpanded: true,
+      hint: hintText != null ? Text(hintText!) : null,
       decoration: InputDecoration(
         labelText: label,
+        prefixIcon: prefixIcon != null ? Icon(prefixIcon) : null,
+        filled: config.fieldStyle.filled,
+        fillColor: config.fieldStyle.filled
+            ? config.fieldStyle.fillColor ??
+                config.onSurface.withValues(alpha: 0.04)
+            : null,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(config.resolvedFieldBorderRadius),
         ),
@@ -66,7 +82,7 @@ class AppDropdownField<T> extends StatelessWidget {
           .map(
             (item) => DropdownMenuItem<T>(
               value: item,
-              child: Text(itemLabel(item)),
+              child: Text(itemLabel(item), overflow: TextOverflow.ellipsis),
             ),
           )
           .toList(),

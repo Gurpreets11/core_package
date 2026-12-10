@@ -142,7 +142,155 @@ abstract final class AppDialogs {
       ),
     );
   }
+
+  /// Shows a themed modal bottom sheet with a drag handle, keyboard-safe
+  /// padding and an optional [title]. Returns the value popped from it.
+  ///
+  /// ```dart
+  /// final note = await AppDialogs.showAppBottomSheet<String>(
+  ///   context,
+  ///   title: 'Add note',
+  ///   builder: (ctx) => NoteForm(onSave: (n) => Navigator.pop(ctx, n)),
+  /// );
+  /// ```
+  static Future<T?> showAppBottomSheet<T>(
+    BuildContext context, {
+    required WidgetBuilder builder,
+    String? title,
+    bool isScrollControlled = true,
+    bool isDismissible = true,
+    bool showDragHandle = true,
+  }) {
+    final config = AppThemeScope.of(context);
+
+    return showModalBottomSheet<T>(
+      context: context,
+      isScrollControlled: isScrollControlled,
+      isDismissible: isDismissible,
+      showDragHandle: showDragHandle,
+      useSafeArea: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(config.borderRadius * 2),
+        ),
+      ),
+      builder: (sheetContext) => Padding(
+        padding: EdgeInsets.only(
+          left: config.spacing.md,
+          right: config.spacing.md,
+          bottom: MediaQuery.viewInsetsOf(sheetContext).bottom +
+              config.spacing.md,
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (title != null) ...[
+                Text(title, style: Theme.of(sheetContext).textTheme.titleMedium),
+                SizedBox(height: config.spacing.md),
+              ],
+              Builder(builder: builder),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Shows a dialog containing a [Form] built by [builder]. The submit
+  /// button validates the form first and then calls [onSubmit]; the
+  /// dialog closes with its result if it is non-null.
+  ///
+  /// ```dart
+  /// final name = await AppDialogs.showFormDialog<String>(
+  ///   context,
+  ///   title: 'Rename',
+  ///   builder: (ctx) => AppTextField(label: 'Name', controller: c),
+  ///   onSubmit: () async => c.text.trim(),
+  /// );
+  /// ```
+  static Future<T?> showFormDialog<T>(
+    BuildContext context, {
+    required String title,
+    required WidgetBuilder builder,
+    required Future<T?> Function() onSubmit,
+    String submitLabel = 'Save',
+    String cancelLabel = 'Cancel',
+  }) {
+    return showDialog<T>(
+      context: context,
+      builder: (_) => _AppFormDialog<T>(
+        title: title,
+        builder: builder,
+        onSubmit: onSubmit,
+        submitLabel: submitLabel,
+        cancelLabel: cancelLabel,
+      ),
+    );
+  }
 }
+
+class _AppFormDialog<T> extends StatefulWidget {
+  const _AppFormDialog({
+    required this.title,
+    required this.builder,
+    required this.onSubmit,
+    required this.submitLabel,
+    required this.cancelLabel,
+  });
+
+  final String title;
+  final WidgetBuilder builder;
+  final Future<T?> Function() onSubmit;
+  final String submitLabel;
+  final String cancelLabel;
+
+  @override
+  State<_AppFormDialog<T>> createState() => _AppFormDialogState<T>();
+}
+
+class _AppFormDialogState<T> extends State<_AppFormDialog<T>> {
+  final _formKey = GlobalKey<FormState>();
+  bool _submitting = false;
+
+  Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    setState(() => _submitting = true);
+    try {
+      final result = await widget.onSubmit();
+      if (mounted && result != null) Navigator.of(context).pop(result);
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: Form(
+        key: _formKey,
+        child: SingleChildScrollView(child: Builder(builder: widget.builder)),
+      ),
+      actions: [
+        AppButton(
+          label: widget.cancelLabel,
+          variant: AppButtonVariant.text,
+          expand: false,
+          onPressed: _submitting ? null : () => Navigator.of(context).pop(),
+        ),
+        AppButton(
+          label: widget.submitLabel,
+          expand: false,
+          isLoading: _submitting,
+          onPressed: _submit,
+        ),
+      ],
+    );
+  }
+}
+
 
 /// A convenience wrapper for showing an [AppButton]-driven confirm
 /// bottom sheet when you need more than the two-button [AppDialogs]

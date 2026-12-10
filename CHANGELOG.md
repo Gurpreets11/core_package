@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.11.0
+
+### Added
+- `AppTextField`: `hintText`, `maxLines`/`minLines`, `maxLength`, `textInputAction`, `textCapitalization`, `focusNode`,
+  `autofocus`, `onSubmitted`, `onTap`, `inputFormatters`, `readOnly`, `initialValue`, `autofillHints`, `autovalidateMode`.
+- `AppSearchField`: optional external `controller`/`focusNode`, `autofocus`, `onSubmitted`, `onCleared`, `showClearButton`, `enabled`.
+- `AppDropdownField`: `hintText`, `prefixIcon`; respects `AppFieldStyle.filled`.
+- `AppCommonBar`: `gradient`, `flexibleSpace`, `titleWidget`, `leading`, `centerTitle`, `backgroundColor`, `foregroundColor`, `elevation`.
+- `AppSliverBar`: collapsing `SliverAppBar` with gradient/background and overflow menu.
+- `AppSkeletonBox`, `AppSkeletonList` skeleton placeholders built on `AppShimmer`.
+- `AppRefreshableList<T>`: pull-to-refresh list with built-in loading, empty and error states.
+- `AppDialogs.showAppBottomSheet` and `AppDialogs.showFormDialog`.
+- `AppButton.leading` (any widget, overrides `icon`); `AppEmptyState.illustration`.
+- `AppSnackbar.*`: optional `action` and `duration`.
+- `AppThemeConfig`: `success`/`onSuccess`/`warning`/`onWarning` tokens.
+
+### Changed
+- Status chips and snackbars use the new theme tokens; chip colors are lightened in dark mode for contrast.
+- `AppBadge` text uses `onError`/`onPrimary` instead of hard-coded white.
+- `dio` minimum raised to `^5.11.0` (`DioExceptionType.transformTimeout` is required by `ExceptionMapper`).
+
+
 ## 0.10.0
 
 ### Changed

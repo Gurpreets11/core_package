@@ -31,6 +31,10 @@ class AppThemeConfig {
     this.onBackground = Colors.black,
     this.onSurface = Colors.black,
     this.onError = Colors.white,
+    this.success = const Color(0xFF1E7E34),
+    this.onSuccess = Colors.white,
+    this.warning = const Color(0xFF9A6700),
+    this.onWarning = Colors.white,
     this.darkBackground = const Color(0xFF121212),
     this.darkSurface = const Color(0xFF1E1E1E),
     this.onDarkBackground = Colors.white,
@@ -82,6 +86,18 @@ class AppThemeConfig {
 
   /// Color used for content on top of [error].
   final Color onError;
+
+  /// Positive/success status color (chips, snackbars).
+  final Color success;
+
+  /// Color used for content on top of [success].
+  final Color onSuccess;
+
+  /// Warning status color (chips, snackbars).
+  final Color warning;
+
+  /// Color used for content on top of [warning].
+  final Color onWarning;
 
   /// Scaffold background color in dark mode.
   final Color darkBackground;
@@ -245,6 +261,10 @@ class AppThemeConfig {
     Color? onBackground,
     Color? onSurface,
     Color? onError,
+    Color? success,
+    Color? onSuccess,
+    Color? warning,
+    Color? onWarning,
     Color? darkBackground,
     Color? darkSurface,
     Color? onDarkBackground,
@@ -267,6 +287,10 @@ class AppThemeConfig {
       onBackground: onBackground ?? this.onBackground,
       onSurface: onSurface ?? this.onSurface,
       onError: onError ?? this.onError,
+      success: success ?? this.success,
+      onSuccess: onSuccess ?? this.onSuccess,
+      warning: warning ?? this.warning,
+      onWarning: onWarning ?? this.onWarning,
       darkBackground: darkBackground ?? this.darkBackground,
       darkSurface: darkSurface ?? this.darkSurface,
       onDarkBackground: onDarkBackground ?? this.onDarkBackground,

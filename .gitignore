@@ -1,43 +1,44 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-.atom/
-.buildlog/
-.history
-.svn/
-migrate_working_dir/
+ # Miscellaneous
+ *.class
+ *.log
+ *.pyc
+ *.swp
+ .DS_Store
+ .atom/
+ .buildlog/
+ .history
+ .svn/
+ migrate_working_dir/
 
-# IntelliJ related
-*.iml
-*.ipr
-*.iws
-.idea/
+ # IntelliJ related
+ *.iml
+ *.ipr
+ *.iws
+ .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+ # VS Code
+ .vscode/
 
-# Flutter/Dart/Pub related
-# Libraries should not include pubspec.lock, per https://dart.dev/guides/libraries/private-files#pubspeclock.
-/pubspec.lock
-**/doc/api/
-.dart_tool/
-.flutter-plugins-dependencies
-/build/
-/coverage/
+ # Flutter/Dart/Pub related
+ # Libraries should not include pubspec.lock, per https://dart.dev/guides/libraries/private-files#pubspeclock.
+ pubspec.lock
+ **/doc/api/
+ .dart_tool/
+ .flutter-plugins
+ .flutter-plugins-dependencies
+ .packages
+ build/
+ coverage/
 
-
-.packages
-build/
-.idea/
-*.iml
-.vscode/
-pubspec.lock
-.flutter-plugins
-
-coverage/
-
+ # Example gallery app: only lib/, pubspec.yaml and README.md are committed.
+ # Platform folders are regenerated with: flutter create --platforms=android,ios .
+ example/android/
+ example/ios/
+ example/linux/
+ example/macos/
+ example/windows/
+ example/web/
+ # flutter create's default test refers to MyApp and would break CI analyze.
+ example/test/
+ example/.metadata
+ example/analysis_options.yaml

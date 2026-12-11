@@ -20,6 +20,10 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Install example dependencies
+        run: flutter pub get
+        working-directory: example
+
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed .
 

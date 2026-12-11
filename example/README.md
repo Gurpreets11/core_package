@@ -1,8 +1,19 @@
-# Example app
+# core_package gallery
 
-A minimal Flutter app demonstrating `core_package` usage will be built here
-in Phase 3 (after common widgets and the starter template exist), per the
-Architecture & Implementation Guide.
+A one-screen gallery of the `core_package` widgets, with a light/dark
+toggle in the app bar. Use it to check UI changes before tagging a release.
 
-For now, see the "Quick start" section in the root `README.md` for
-usage snippets.
+## Run
+
+```bash
+cd example
+flutter create --platforms=android,ios .   # first time only: adds platform folders, keeps lib/
+flutter pub get
+flutter run
+```
+
+## Where things are
+
+- `lib/main.dart`: app, theme config and the light/dark toggle.
+- `lib/gallery_page.dart`: one section per widget group (buttons, fields,
+  cards, states, dialogs, lists, app bars).

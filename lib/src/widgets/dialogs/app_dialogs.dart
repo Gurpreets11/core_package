@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_scope.dart';
 import '../buttons/app_button.dart';
+import '../cards/app_card.dart';
 
 /// A single option shown in an [AppActionSheet].
 class AppActionSheetItem {
@@ -10,6 +11,7 @@ class AppActionSheetItem {
     required this.label,
     required this.value,
     this.icon,
+    this.iconColor,
     this.isDestructive = false,
   });
 
@@ -21,6 +23,10 @@ class AppActionSheetItem {
 
   /// An optional leading icon.
   final IconData? icon;
+
+  /// Overrides the icon color (e.g. green for WhatsApp). Ignored when
+  /// [isDestructive] is `true`.
+  final Color? iconColor;
 
   /// Renders the label in the theme's error color, for destructive
   /// actions (e.g. "Delete", "Log out").
@@ -76,6 +82,88 @@ abstract final class AppDialogs {
     return result ?? false;
   }
 
+  /// Shows a result dialog: a tinted icon badge, a title, an optional
+  /// message and one full-width button. Use it for outcomes such as
+  /// "Ticket submitted" or "Payment failed".
+  ///
+  /// ```dart
+  /// await AppDialogs.showStatus(
+  ///   context,
+  ///   tone: AppStatusTone.success,
+  ///   title: 'Ticket Submitted!',
+  ///   message: 'Our team will get back to you within 24 hours.',
+  ///   buttonLabel: 'Done',
+  /// );
+  /// ```
+  static Future<void> showStatus(
+    BuildContext context, {
+    required String title,
+    String? message,
+    AppStatusTone tone = AppStatusTone.success,
+    IconData? icon,
+    String buttonLabel = 'OK',
+    bool barrierDismissible = true,
+  }) {
+    final config = AppThemeScope.of(context);
+    final color = switch (tone) {
+      AppStatusTone.success => config.success,
+      AppStatusTone.warning => config.warning,
+      AppStatusTone.danger => config.error,
+      AppStatusTone.neutral => config.primary,
+    };
+    final resolvedIcon = icon ??
+        switch (tone) {
+          AppStatusTone.success => Icons.check_rounded,
+          AppStatusTone.warning => Icons.warning_amber_rounded,
+          AppStatusTone.danger => Icons.close_rounded,
+          AppStatusTone.neutral => Icons.info_outline_rounded,
+        };
+
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: barrierDismissible,
+      builder: (dialogContext) {
+        final textTheme = Theme.of(dialogContext).textTheme;
+        return AlertDialog(
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.15),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(resolvedIcon, color: color, size: 28),
+              ),
+              SizedBox(height: config.spacing.md),
+              Text(
+                title,
+                style: textTheme.titleLarge,
+                textAlign: TextAlign.center,
+              ),
+              if (message != null) ...[
+                SizedBox(height: config.spacing.xs),
+                Text(
+                  message,
+                  style: textTheme.bodyMedium,
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ],
+          ),
+          actions: [
+            AppButton(
+              label: buttonLabel,
+              onPressed: () => Navigator.of(dialogContext).pop(),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   /// Shows a single-button alert dialog (e.g. an error message).
   static Future<void> showAlert(
     BuildContext context, {
@@ -128,7 +216,13 @@ abstract final class AppDialogs {
               ),
             for (final item in items)
               ListTile(
-                leading: item.icon != null ? Icon(item.icon) : null,
+                leading: item.icon != null
+                    ? Icon(
+                        item.icon,
+                        color:
+                            item.isDestructive ? config.error : item.iconColor,
+                      )
+                    : null,
                 title: Text(
                   item.label,
                   style: TextStyle(

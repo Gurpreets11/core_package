@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12.0
+
+### Added
+- `AppDialogs.showStatus`: result dialog with a tinted icon badge, title, message and one button, in success, warning, danger or neutral tone.
+- `AppActionSheetItem.iconColor`.
+- Widget tests for the 0.11.x additions (in each widget's own test file): `AppTextField` multi-line and limits, `AppSearchField` external controller and submit,
+  `AppRefreshableList` states, `AppDialogs.showFormDialog`/`showStatus`/`showActionSheet`, and `AppCommonBar`/`AppSliverBar` gradient and shape.
+
+
 ## 0.11.1
 
 ### Added

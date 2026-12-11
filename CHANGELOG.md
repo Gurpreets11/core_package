@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.12.1
 
 ### Added
 - `example/`: widget gallery app (buttons, fields, cards, states, dialogs, refreshable list, sliver app bar) with a light/dark toggle.
 - CI installs the example's dependencies so `flutter analyze` covers it.
+- `.gitignore` rules for the example's generated and platform files.
 
+No changes to the package API.
 
 ## 0.12.0
 

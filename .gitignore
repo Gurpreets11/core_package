@@ -23,16 +23,28 @@
  # Libraries should not include pubspec.lock, per https://dart.dev/guides/libraries/private-files#pubspeclock.
  pubspec.lock
  **/doc/api/
+ **/ios/Flutter/.last_build_id
  .dart_tool/
  .flutter-plugins
  .flutter-plugins-dependencies
  .packages
- build/
+ .pub-cache/
+ .pub/
+ /build/
  coverage/
+
+# Symbolication related
+ app.*.symbols
+
+ # Obfuscation related
+ app.*.map.json
+
 
  # Example gallery app: only lib/, pubspec.yaml and README.md are committed.
  # Platform folders are regenerated with: flutter create --platforms=android,ios .
- example/android/
+ example/android/app/debug
+ example/android/app/profile
+ example/android/app/release
  example/ios/
  example/linux/
  example/macos/
@@ -42,3 +54,6 @@
  example/test/
  example/.metadata
  example/analysis_options.yaml
+
+ ##############
+

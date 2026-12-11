@@ -1,60 +1,56 @@
- # Miscellaneous
- *.class
- *.log
- *.pyc
- *.swp
- .DS_Store
- .atom/
- .buildlog/
- .history
- .svn/
- migrate_working_dir/
 
- # IntelliJ related
- *.iml
- *.ipr
- *.iws
- .idea/
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
 
- # VS Code
- .vscode/
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
 
- # Flutter/Dart/Pub related
- # Libraries should not include pubspec.lock, per https://dart.dev/guides/libraries/private-files#pubspeclock.
- pubspec.lock
- **/doc/api/
- **/ios/Flutter/.last_build_id
- .dart_tool/
- .flutter-plugins
- .flutter-plugins-dependencies
- .packages
- .pub-cache/
- .pub/
- /build/
- build/
- coverage/
+# VS Code
+.vscode/
+
+# Flutter/Dart/Pub related
+# Libraries should not include pubspec.lock
+pubspec.lock
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
 
 # Symbolication related
- app.*.symbols
+app.*.symbols
 
- # Obfuscation related
- app.*.map.json
+# Obfuscation related
+app.*.map.json
 
-
- # Example gallery app: only lib/, pubspec.yaml and README.md are committed.
- # Platform folders are regenerated with: flutter create --platforms=android,ios .
- example/android/app/debug
- example/android/app/profile
- example/android/app/release
- example/ios/
- example/linux/
- example/macos/
- example/windows/
- example/web/
- # flutter create's default test refers to MyApp and would break CI analyze.
- example/test/
- example/.metadata
- example/analysis_options.yaml
-
- ##############
-
+# Example gallery app
+# Only lib/, pubspec.yaml and README.md are committed.
+# Platform folders are regenerated with flutter create.
+example/android/app/debug
+example/android/app/profile
+example/android/app/release
+example/ios/
+example/linux/
+example/macos/
+example/windows/
+example/web/
+example/test/
+example/.metadata
+example/analysis_options.yaml
